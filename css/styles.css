@@ -1,0 +1,446 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Base Body Styles (Default for Light Mode) --- */
+body {
+  background-color: #f8f9fa; /* Light grey background for light mode */
+  color: #212529; /* Dark text for light mode */
+}
+
+/* --- Dark Mode Base Styles --- */
+/* This will set the overall background of the page to pure black in dark mode */
+body.dark-mode {
+  background-color: #000000; /* Pure black */
+  color: #f1f1f1; /* IMPORTANT: Set all default text to light grey/white in dark mode */
+}
+
+/* Dark mode generic link color (ONLY for standard text links, NOT buttons or specific components) */
+body.dark-mode a {
+  color: #bb86fc; /* A vibrant purple for general text links in dark mode */
+}
+
+/* --- Core Background Overrides for Pure Black (Main Content Area in Dark Mode) --- */
+
+/* Ensures the main content area (which has .container and often .bg-dark) is pure black IN DARK MODE */
+body.dark-mode main.container {
+    background-color: #000000 !important; /* Forces pure black background */
+    color: #f1f1f1 !important; /* Ensures text inside is light */
+}
+
+/* Ensures individual review items (used on reviews.php) are pure black when in dark mode */
+.dark-mode .review-item {
+    background-color: #000000 !important; /* Forces pure black background */
+    color: #f1f1f1 !important; /* Ensures text inside is light */
+    border-color: #222222 !important; /* Subtle dark border for separation */
+}
+
+/* Ensures ALL Bootstrap .card elements are pure black in dark mode, EXCEPT for our custom form cards */
+/* This will handle the main index page cards, but not login/register */
+.dark-mode .card {
+    background-color: #000000 !important; /* Make most cards pure black */
+    border-color: #222222 !important; /* Subtle dark border for cards */
+}
+
+/* Override Bootstrap's .bg-dark and .bg-secondary to be pure black IN DARK MODE, anywhere they are used */
+.dark-mode .bg-dark {
+  background-color: #000000 !important;
+  color: #f8f9fa !important; /* Ensure text is white */
+}
+
+.dark-mode .bg-secondary {
+  background-color: #000000 !important; /* Pure black */
+  color: #f8f9fa !important; /* Ensure text is white */
+  border-color: #222222 !important; /* Make borders a very dark grey to match */
+}
+
+/* Adjust general borders in dark mode to blend with black background */
+.dark-mode .border {
+  border-color: #222222 !important; /* A subtle dark border */
+}
+
+
+/* --- Dark Mode Toggle Button Styles --- */
+/* Base style for icon positioning */
+.form-check-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+/* Default icon style */
+.sun-icon,
+.moon-icon {
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+  color: #ccc; /* default gray */
+  display: none; /* Hide both by default, show based on checked state */
+}
+
+/* Show and style sun icon when light mode is active (checkbox not checked) */
+body:not(.dark-mode) .sun-icon,
+input[type="checkbox"]:not(:checked) + .form-check-label .sun-icon {
+  display: inline-flex;
+  color: #f39c12; /* bright yellow sun */
+}
+
+/* Show and style moon icon when dark mode is active (checkbox checked) */
+body.dark-mode .moon-icon,
+input[type="checkbox"]:checked + .form-check-label .moon-icon {
+  display: inline-flex;
+  color: #f1c40f; /* yellow moon */
+}
+
+/* --- Navbar Styles --- */
+.anime-navbar {
+  background-color: #6b2cbc; /* Purple */
+  border-bottom: 2px solid #92dcf6; /* Light blue border */
+  box-shadow: 0 0 5px rgba(146, 220, 246, 0.6); /* Glow effect */
+}
+
+/* Dark mode override for navbar */
+body.dark-mode .anime-navbar {
+  background-color: #0d0d0d !important; /* Explicitly set to very dark grey */
+  border-bottom: 1px solid #222222 !important; /* Subtle bottom border */
+  box-shadow: none !important; /* Remove light mode specific glow */
+}
+
+/* Navbar brand (AnimeRush) */
+.anime-navbar .navbar-brand {
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 0 0 4px #6b2cbc;
+  transition: color 0.3s ease;
+}
+
+.anime-navbar .navbar-brand:hover {
+  color: #92dcf6;
+  text-shadow: 0 0 8px #000;
+}
+
+/* Navbar links */
+.anime-navbar .nav-link {
+  color: #ffffff; /* White text for links */
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.anime-navbar .nav-link:hover,
+.anime-navbar .nav-link:focus,
+.anime-navbar .nav-link.active {
+  color: #92dcf6; /* Light blue on hover */
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Anime Card Styles --- */
+/* Base .card styling for light mode */
+.card { /* Targeting generic Bootstrap card */
+    background-color: #ffffff; /* Default light background for cards */
+    color: #212529; /* Default dark text for light mode cards */
+    border: 1px solid rgba(0, 0, 0, 0.125); /* Default Bootstrap border */
+    border-radius: 0.375rem; /* Default Bootstrap border radius */
+}
+
+/* Specific .anime-card styling for light mode, overriding generic .card if needed */
+.anime-card {
+  background-color: #0f0f1a; /* Dark background for cards in light mode */
+  color: #ffffff; /* White text for cards in light mode */
+  border-radius: 12px;
+  box-shadow: 0 0 10px 3px rgba(146, 220, 246, 0.6),
+              0 4px 15px rgba(146, 220, 246, 0.4); /* Light mode glow */
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.anime-card:hover {
+  box-shadow: 0 0 20px 6px rgba(146, 220, 246, 0.9),
+              0 6px 25px rgba(146, 220, 246, 0.6);
+  transform: scale(1.02);
+}
+
+.anime-card img.card-img-top {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  object-fit: cover;
+  height: 200px;
+}
+
+/* Dark mode override for anime cards */
+body.dark-mode .anime-card {
+  background-color: #000000 !important; /* Force pure black background in dark mode */
+  color: #f1f1f1 !important; /* Ensure text is light in dark mode */
+  box-shadow: 0 0 10px 3px rgba(146, 220, 246, 0.6), /* Restore original blue glow in dark mode */
+              0 4px 15px rgba(146, 220, 246, 0.4);
+}
+
+body.dark-mode .anime-card:hover {
+  box-shadow: 0 0 20px 6px rgba(146, 220, 246, 0.9), /* Restore original blue glow on hover in dark mode */
+              0 6px 25px rgba(146, 220, 246, 0.6);
+}
+
+
+/* --- Register Card Glow --- */
+.register-card-glow {
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 0 8px 2px rgba(146, 220, 246, 0.4), /* Light mode glow */
+              0 3px 10px rgba(146, 220, 246, 0.3);
+}
+
+.register-card-glow:hover {
+  box-shadow: 0 0 15px 5px rgba(146, 220, 246, 0.7),
+              0 5px 20px rgba(146, 220, 246, 0.5);
+  transform: scale(1.005);
+}
+
+/* Dark mode adjustment for register card glow - RESTORE ORIGINAL GLOW */
+body.dark-mode .register-card-glow {
+  background-color: #1a1a1a !important; /* Set explicit dark grey background for the register form card */
+  border-color: #333333 !important; /* Darker border */
+  color: #f1f1f1 !important; /* Ensure text within is white */
+  box-shadow: 0 0 8px 2px rgba(146, 220, 246, 0.4), /* Restore original blue glow */
+              0 3px 10px rgba(146, 220, 246, 0.3);
+}
+
+body.dark-mode .register-card-glow:hover {
+  box-shadow: 0 0 15px 5px rgba(146, 220, 246, 0.7),
+              0 5px 20px rgba(146, 220, 246, 0.5);
+}
+
+
+/* --- Button Styles --- */
+.btn-gradient {
+  background-color: #6b2cbc; /* Purple */
+  color: white; /* White text for buttons */
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 8px rgba(146, 220, 246, 0.6); /* Blue glow */
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.btn-gradient:hover {
+  background-color: #9b7af0; /* Lighter purple on hover */
+  box-shadow: 0 6px 14px rgba(146, 220, 246, 0.8);
+  transform: scale(1.05);
+}
+
+.btn-gradient:active {
+  background-color: #6b2cbc;
+  box-shadow: 0 2px 6px rgba(155, 122, 240, 0.5);
+  transform: scale(0.95);
+}
+
+/* Ensure text on buttons stays white in dark mode, including on hover */
+body.dark-mode .btn-gradient,
+body.dark-mode .btn-gradient:hover,
+body.dark-mode .btn-gradient:focus,
+body.dark-mode .btn-gradient:active {
+    color: #ffffff !important; /* Force white text */
+}
+
+/* --- Footer Styles --- */
+.anime-footer {
+  background: linear-gradient(135deg, #6b2cbc, #9b7af0); /* Purple gradient */
+  color: #ffffff;
+  text-shadow: 0 0 5px #6b2cbc;
+  font-weight: 700;
+}
+
+/* Social Media Icons in Footer */
+.anime-footer .social-links a {
+  color: #ffffff; /* Default white in light mode footer */
+  font-size: 1.5rem;
+  margin: 0 0.8rem; /* Set initial margin for spacing */
+  text-decoration: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.anime-footer .social-links a:hover,
+.anime-footer .social-links a:focus {
+  color: #92dcf6; /* Light blue on hover in light mode footer */
+  text-shadow: 0 0 8px #92dcf6;
+}
+
+/* Dark mode specific styling for social media icons in the footer */
+body.dark-mode .anime-footer .social-links a {
+    color: #bb86fc !important; /* Make them purple like other dark mode links */
+    text-shadow: 0 0 5px #bb86fc; /* Add a matching subtle glow */
+}
+
+body.dark-mode .anime-footer .social-links a:hover,
+body.dark-mode .anime-footer .social-links a:focus {
+    color: #64b5f6 !important; /* Light blue on hover for dark mode (as requested) */
+    text-shadow: 0 0 8px #64b5f6; /* Stronger glow on hover */
+}
+
+
+/* --- Login Form Specific Styling for Dark Mode --- */
+/* Target the login form's card container */
+body.dark-mode .login-form-card {
+    background-color: #1a1a1a !important; /* Dark grey for the form background */
+    border-color: #333333 !important; /* Darker border for the form */
+    color: #f1f1f1 !important; /* Ensure all text inside this card is white */
+}
+
+/* Ensure labels are white within form cards */
+body.dark-mode .login-form-card label,
+body.dark-mode .register-card-glow label { /* Added register-card-glow label */
+    color: #f1f1f1 !important; /* White text for labels */
+}
+
+/* Ensure input fields have dark background and white text within form cards */
+body.dark-mode .login-form-card .form-control,
+body.dark-mode .register-card-glow .form-control { /* Added register-card-glow form-control */
+    background-color: #2a2a2a !important; /* Slightly lighter grey for input backgrounds */
+    color: #f1f1f1 !important; /* White text for input values */
+    border-color: #555555 !important; /* Grey border for inputs */
+}
+
+/* Placeholders in input fields */
+body.dark-mode .login-form-card .form-control::placeholder,
+body.dark-mode .register-card-glow .form-control::placeholder { /* Added register-card-glow placeholder */
+    color: #aaaaaa !important; /* Lighter grey for placeholder text */
+    opacity: 1; /* Ensure placeholder is not transparent */
+}
+
+/* Ensure any headings within form cards are white */
+body.dark-mode .login-form-card h2,
+body.dark-mode .login-form-card h3,
+body.dark-mode .login-form-card h4,
+body.dark-mode .register-card-glow h2, /* Added register-card-glow heading */
+body.dark-mode .register-card-glow h3,
+body.dark-mode .register-card-glow h4 {
+    color: #f1f1f1 !important; /* White text for headings */
+}
+
+/* Ensure paragraph text within form cards is white */
+body.dark-mode .login-form-card p,
+body.dark-mode .register-card-glow p { /* Added register-card-glow paragraph */
+    color: #f1f1f1 !important; /* White text for paragraphs */
+}
+
+/* Ensure links within form cards (like "Register here") are white and stay white on hover */
+body.dark-mode .login-form-card a,
+body.dark-mode .register-card-glow a { /* Added register-card-glow link */
+    color: #f1f1f1 !important; /* White text for links */
+}
+
+body.dark-mode .login-form-card a:hover,
+body.dark-mode .login-form-card a:focus,
+body.dark-mode .register-card-glow a:hover, /* Added register-card-glow link hover */
+body.dark-mode .register-card-glow a:focus {
+    color: #cccccc !important; /* Slightly lighter white on hover for links */
+}
+
+/* --- Review Section Specific Styles --- */
+
+/* Container for review header (avatar, username, date) */
+.review-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Styling for circular review avatar container */
+.review-avatar {
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid #92dcf6;
+  flex-shrink: 0;
+  margin-right: 15px;
+}
+
+/* Dark mode specific for avatar border */
+body.dark-mode .review-avatar {
+  border-color: #bb86fc; /* Purple border in dark mode */
+}
+
+/* Styling for the image inside the circular avatar */
+.review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Styling for placeholder avatar (if no image is uploaded) */
+.review-avatar-placeholder {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  flex-shrink: 0;
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dark mode specific for placeholder avatar */
+body.dark-mode .review-avatar-placeholder {
+  background-color: #333;
+  border-color: #555;
+}
+
+/* Star Display for Reviews (Read-only, PHP-based) */
+.star-display {
+  font-size: 1.2rem;
+  color: #ccc; /* Default grey for unselected stars */
+}
+
+.star-display.active {
+  color: #f39c12; /* Yellow for filled stars in light mode */
+}
+
+body.dark-mode .star-display {
+  color: #555; /* Darker grey for unselected stars in dark mode */
+}
+
+body.dark-mode .star-display.active {
+  color: #f1c40f; /* Brighter yellow for filled stars in dark mode */
+}
+
+/* Star Rating for Submission Form (Interactive Stars) */
+.star-rating .star {
+  cursor: pointer;
+  color: #ccc; /* Default grey color for unselected stars */
+  font-size: 2em;
+  transition: color 0.2s ease;
+}
+
+.star-rating .star.active {
+  color: #f39c12; /* Yellow for filled stars in light mode */
+}
+
+body.dark-mode .star-rating .star {
+  color: #555; /* Darker grey for unselected stars in dark mode */
+}
+
+body.dark-mode .star-rating .star.active {
+  color: #f1c40f; /* Brighter yellow for filled stars in dark mode */
+}
+
+/* First Review Item Styling */
+.review-item.first-review {
+  background-color: #e0f7fa; /* Light blue background for emphasis */
+  border: 2px solid #00bcd4; /* Cyan border */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transform: scale(1.02);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Dark mode specific styling for the first review */
+body.dark-mode .review-item.first-review {
+  background-color: #1a237e; /* Darker blue background in dark mode */
+  border-color: #64b5f6; /* Lighter blue border in dark mode */
+  color: #e3f2fd; /* Light text color */
+}
